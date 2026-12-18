@@ -220,11 +220,10 @@
     if (miss.length) { miss[0][0].focus(); return; }
     if (f.company.value) { f.classList.add('sent'); return; } // מלכודת לרובוטים: נראה כאילו נשלח, לא נשמר
     btn.disabled = true; btn.style.opacity = '.6';
-    const post = (url, headers, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...headers }, body: JSON.stringify(body) }).then(async (r) => { if (!r.ok) throw new Error(r.status); const j = await r.json().catch(() => ({})); if ('success' in j && String(j.success) !== 'true') throw new Error(j.message || 'fail'); });
+    const post = (url, headers, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...headers }, body: JSON.stringify(body) }).then(async (r) => { if (!r.ok) throw new Error(r.status); const j = await r.json().catch(() => ({})); if (j && typeof j === 'object' && 'success' in j && String(j.success) !== 'true') throw new Error(j.message || 'fail'); });
     // שני ערוצים במקביל: שמירה בפורטל, ומייל לחורחה דרך FormSubmit. מספיק שאחד מהם הצליח.
     const saved = post(LEADS_API, { apikey: LEADS_KEY }, { p_name: f.name.value, p_phone: f.phone.value, p_msg: f.msg.value, p_page: location.pathname });
-    const mailed = post(LEADS_MAIL, {}, { 'שם': f.name.value.trim(), 'טלפון': f.phone.value.trim(), 'הודעה': f.msg.value.trim() || '—', _subject: 'פנייה חדשה מהאתר: ' + f.name.value.trim(), _template: 'table', _captcha: 'false' })
-      .catch(() => { throw 0; });
+    const mailed = post(LEADS_MAIL, {}, { 'שם': f.name.value.trim(), 'טלפון': f.phone.value.trim(), 'הודעה': f.msg.value.trim() || '—', _subject: 'פנייה חדשה מהאתר: ' + f.name.value.trim(), _template: 'table', _captcha: 'false' });
     try {
       await Promise.any([saved, mailed]);
       f.classList.add('sent');
