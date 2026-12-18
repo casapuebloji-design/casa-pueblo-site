@@ -209,6 +209,7 @@
 
   // טופס: כל פנייה נשמרת כליד ב"על הפרק" בפורטל (Supabase, הפונקציה submit_site_lead)
   const LEADS_API = 'https://yomliylemvynbjpowbkw.supabase.co/rest/v1/rpc/submit_site_lead', LEADS_KEY = 'sb_publishable_N4auybc1POD77LMg3A9HbA_0bAUPGet';
+  const LEADS_MAIL = 'https://formsubmit.co/ajax/ji@casa-pueblo.co.il'; // אחרי ההפעלה אפשר להחליף את המייל בכינוי ש־FormSubmit שולח
   $('#form').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target, err = $('#formErr'), btn = $('button[type=submit]', f);
     if (btn.disabled) return;
@@ -219,10 +220,13 @@
     if (miss.length) { miss[0][0].focus(); return; }
     if (f.company.value) { f.classList.add('sent'); return; } // מלכודת לרובוטים: נראה כאילו נשלח, לא נשמר
     btn.disabled = true; btn.style.opacity = '.6';
+    const post = (url, headers, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...headers }, body: JSON.stringify(body) }).then(async (r) => { if (!r.ok) throw new Error(r.status); const j = await r.json().catch(() => ({})); if ('success' in j && String(j.success) !== 'true') throw new Error(j.message || 'fail'); });
+    // שני ערוצים במקביל: שמירה בפורטל, ומייל לחורחה דרך FormSubmit. מספיק שאחד מהם הצליח.
+    const saved = post(LEADS_API, { apikey: LEADS_KEY }, { p_name: f.name.value, p_phone: f.phone.value, p_msg: f.msg.value, p_page: location.pathname });
+    const mailed = post(LEADS_MAIL, {}, { 'שם': f.name.value.trim(), 'טלפון': f.phone.value.trim(), 'הודעה': f.msg.value.trim() || '—', _subject: 'פנייה חדשה מהאתר: ' + f.name.value.trim(), _template: 'table', _captcha: 'false' })
+      .catch(() => { throw 0; });
     try {
-      const r = await fetch(LEADS_API, { method: 'POST', headers: { apikey: LEADS_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_name: f.name.value, p_phone: f.phone.value, p_msg: f.msg.value, p_page: location.pathname }) });
-      if (!r.ok) throw new Error(r.status);
+      await Promise.any([saved, mailed]);
       f.classList.add('sent');
     } catch (x) {
       err.textContent = 'השליחה לא הצליחה. נסו שוב בעוד רגע, או כתבו לנו בוואטסאפ.'; err.classList.add('on');
