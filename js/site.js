@@ -207,15 +207,26 @@
   // שאלות נפוצות: אחת פתוחה בכל פעם
   $$('.faq details').forEach((d) => d.addEventListener('toggle', () => { if (d.open) $$('.faq details').forEach((o) => o !== d && (o.open = false)); }));
 
-  // טופס (הדגמה)
-  $('#form').addEventListener('submit', (e) => {
-    e.preventDefault(); const f = e.target, err = $('#formErr');
+  // טופס: כל פנייה נשמרת כליד ב"על הפרק" בפורטל (Supabase, הפונקציה submit_site_lead)
+  const LEADS_API = 'https://yomliylemvynbjpowbkw.supabase.co/rest/v1/rpc/submit_site_lead', LEADS_KEY = 'sb_publishable_N4auybc1POD77LMg3A9HbA_0bAUPGet';
+  $('#form').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target, err = $('#formErr'), btn = $('button[type=submit]', f);
+    if (btn.disabled) return;
     const fields = [[f.name, !f.name.value.trim(), 'חסר שם'], [f.phone, f.phone.value.replace(/\D/g, '').length < 9, 'חסר מספר טלפון מלא']];
     fields.forEach(([x, bad]) => { x.setAttribute('aria-invalid', bad); x.setAttribute('aria-describedby', 'formErr'); });
     const miss = fields.filter((m) => m[1]);
     err.textContent = miss.length ? miss.map((m) => m[2]).join(', ') + '.' : ''; err.classList.toggle('on', miss.length > 0);
     if (miss.length) { miss[0][0].focus(); return; }
-    f.classList.add('sent');
+    if (f.company.value) { f.classList.add('sent'); return; } // מלכודת לרובוטים: נראה כאילו נשלח, לא נשמר
+    btn.disabled = true; btn.style.opacity = '.6';
+    try {
+      const r = await fetch(LEADS_API, { method: 'POST', headers: { apikey: LEADS_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_name: f.name.value, p_phone: f.phone.value, p_msg: f.msg.value, p_page: location.pathname }) });
+      if (!r.ok) throw new Error(r.status);
+      f.classList.add('sent');
+    } catch (x) {
+      err.textContent = 'השליחה לא הצליחה. נסו שוב בעוד רגע, או כתבו לנו בוואטסאפ.'; err.classList.add('on');
+    } finally { btn.disabled = false; btn.style.opacity = ''; }
   });
 
   $$('.rv, .rv-in').forEach((el) => rv.observe(el));
