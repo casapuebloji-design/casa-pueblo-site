@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CASA PUEBLO</title>
+<script>
+  // כתובות מהאתר הישן (Drupal) ודפים שלא קיימים: מעבירים למקום המתאים באתר החדש.
+  (function () {
+    var base = location.pathname.indexOf('/casa-pueblo-site/') === 0 ? '/casa-pueblo-site/' : '/';
+    var p = decodeURIComponent(location.pathname.slice(base.length)).toLowerCase();
+    var map = [
+      [/^before-after/, '#before-after'],
+      [/^projects/, '#projects'],
+      [/^casa-pueblo/, '#team'],
+      [/^sectors/, '#method'],
+      [/^(contact|thanks)/, '#contact'],
+      [/^magazine/, 'magazine/'],
+    ];
+    var to = '';
+    for (var i = 0; i < map.length; i++) if (map[i][0].test(p)) { to = map[i][1]; break; }
+    location.replace(base + to);
+  })();
+</script>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:60px 20px">
+  <p>מעבירים אתכם לאתר של CASA PUEBLO… <a href="/">לדף הבית</a></p>
+</body>
+</html>
