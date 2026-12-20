@@ -88,6 +88,11 @@ strong,b{font-weight:700}
 .side__in{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border:1px solid rgba(233,207,151,.45);border-radius:999px;color:var(--gold2);font-weight:600;font-size:calc(16px*var(--fs));transition:background .3s}
 .side__in:hover{background:rgba(233,207,151,.12)}
 .side__in svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* אזור אישי: אייקון דמות בפס העליון בטלפון, כפתור מתחת ללוגו במחשב */
+.hdr__me{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(233,207,151,.5);border-radius:50%;color:var(--gold2);transition:background .3s}
+.hdr__me:hover{background:rgba(233,207,151,.12)}
+.hdr__me svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hdr__me span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .side :focus-visible{outline-color:var(--gold2);outline-offset:-3px}
 @media(min-width:1180px){
   .hdr{inset:0 0 0 auto;width:var(--side);height:auto;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow-y:auto;scrollbar-width:none;background:linear-gradient(180deg,var(--navy2) 0,var(--navy) 42%,var(--ink) 100%);color:#fff}
@@ -95,6 +100,9 @@ strong,b{font-weight:700}
   .hdr__logo{margin:0;padding:clamp(24px,4vh,40px) 30px clamp(18px,3.2vh,34px)}
   .hdr__logo img{height:40px}.hdr__logo .dark{display:none}.hdr__logo .light{display:block}
   .burger,.hdr .btn--top{display:none}
+  .hdr__me{width:auto;height:auto;min-height:42px;margin:0 24px clamp(10px,2vh,18px);display:flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;font-weight:600;font-size:calc(15px*var(--fs))}
+  .hdr__me span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+  .side__in{display:none}
   .side{flex:1;background:none;padding-bottom:clamp(18px,3vh,30px)}
 }
 @media(max-width:1179px){
@@ -108,6 +116,7 @@ strong,b{font-weight:700}
   .menu-open .burger span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
   .nav a{font-size:calc(19px*var(--fs));padding:13px 28px}
 }
+@media(max-width:430px){.hdr{gap:6px;padding:0 12px}.hdr .btn--top{padding:0 14px}.hdr__me{width:40px;height:40px}}
 @media(max-width:374px){.hdr .btn--top{display:none}}
 
 /* ---------- פתיחה: אותו חדר, מהסקיצה ועד המפתח ---------- */
