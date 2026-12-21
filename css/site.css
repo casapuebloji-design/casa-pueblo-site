@@ -427,6 +427,7 @@ strong,b{font-weight:700}
 .shots{display:flex;justify-content:center;gap:22px}
 .shots img{width:min(46%,264px);height:auto;border-radius:34px;border:8px solid #0c1624;box-shadow:0 50px 80px -40px rgba(7,29,53,.8)}
 .shots img:last-child{margin-top:64px}
+.portal__in{margin-top:18px;font-size:calc(15px*var(--fs));opacity:.85}.portal__in a{color:var(--goldt);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.portal__g{grid-template-columns:1fr}}
 
 /* ---------- שאלות, מגזין, קשר ---------- */
